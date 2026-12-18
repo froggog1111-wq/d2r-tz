@@ -1,1 +1,200 @@
-
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>D2R Terror Zone</title>
+<style>
+*{box-sizing:border-box;margin:0}
+html,body{height:100%;background:transparent}
+body{padding:0}
+.card{
+  container-type:size;
+  height:100%;
+  padding:14px;
+  display:grid;
+  grid-template-columns:minmax(0,1fr) auto;
+  gap:12px;
+  align-items:stretch;
+  overflow:hidden;
+  border-radius:var(--nova-radius);
+  background:var(--nova-bg);
+  color:var(--nova-fg);
+  font-family:var(--nova-font);
+  -webkit-font-smoothing:antialiased;
+  user-select:none
+}
+.main{
+  min-width:0;
+  display:flex;
+  flex-direction:column;
+  justify-content:space-between;
+  gap:6px
+}
+.label{
+  display:flex;
+  align-items:center;
+  gap:6px;
+  font-size:11px;
+  font-weight:700;
+  letter-spacing:.06em;
+  text-transform:uppercase;
+  color:var(--nova-fg-dim);
+  white-space:nowrap;
+  overflow:hidden;
+  text-overflow:ellipsis
+}
+.label .icon{
+  width:14px;height:14px;flex-shrink:0;
+  fill:none;stroke:currentColor;
+  stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round
+}
+.hero{
+  min-width:0;
+  display:flex;
+  flex-direction:column;
+  align-items:flex-start;
+  gap:1px
+}
+.hero .name{
+  font-size:clamp(20px,18cqh,34px);
+  font-weight:700;
+  letter-spacing:-.025em;
+  line-height:1.05;
+  display:-webkit-box;
+  -webkit-line-clamp:2;
+  line-clamp:2;
+  -webkit-box-orient:vertical;
+  overflow:hidden;
+  text-overflow:ellipsis;
+  max-width:100%
+}
+.hero .pair{
+  font-size:13px;
+  font-weight:600;
+  color:var(--nova-fg-dim);
+  white-space:nowrap;
+  overflow:hidden;
+  text-overflow:ellipsis;
+  max-width:100%
+}
+.hero .pair .plus{opacity:.55;margin-right:5px}
+.meta{
+  font-size:11px;
+  font-weight:700;
+  letter-spacing:.05em;
+  text-transform:uppercase;
+  color:var(--nova-fg-dim);
+  white-space:nowrap;
+  overflow:hidden;
+  text-overflow:ellipsis;
+  display:flex;
+  align-items:center;
+  gap:6px;
+  min-width:0
+}
+.chip{
+  display:inline-flex;
+  align-items:center;
+  flex-shrink:0;
+  padding:3px 8px;
+  border-radius:calc(var(--nova-radius)/2);
+  background:var(--nova-accent-soft);
+  color:var(--nova-accent);
+  font-size:11px;
+  font-weight:700;
+  letter-spacing:.04em;
+  text-transform:uppercase
+}
+.side{
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  min-width:0
+}
+.ring{
+  position:relative;
+  width:clamp(72px,28cqh,104px);
+  aspect-ratio:1;
+  flex:0 0 auto;
+  display:grid
+}
+.ring>*{grid-area:1/1}
+.ring svg{
+  width:100%;
+  height:100%;
+  transform:rotate(-90deg);
+  overflow:visible
+}
+.ring circle{
+  fill:none;
+  stroke-width:9;
+  stroke-linecap:round;
+  stroke:var(--nova-track)
+}
+.ring circle+circle{
+  stroke:var(--nova-accent);
+  transition:stroke-dashoffset .4s ease-out
+}
+.ring-inner{
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  pointer-events:none;
+  gap:2px;
+  padding:6px;
+  text-align:center
+}
+.ring-time{
+  font-size:clamp(11px,4.5cqh,14px);
+  font-weight:700;
+  font-variant-numeric:tabular-nums;
+  line-height:1;
+  color:var(--nova-fg)
+}
+.ring-label{
+  font-size:9px;
+  font-weight:700;
+  letter-spacing:.08em;
+  text-transform:uppercase;
+  color:var(--nova-fg-dim)
+}
+@media (prefers-reduced-motion:reduce){
+  *{transition:none!important;animation:none!important}
+</style>
+</head>
+<body>
+<div class="card">
+  <div class="main">
+    <div class="label">
+      <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+        <path d="M12 3c-4.5 0-8 3.5-8 8 0 2.2 1 4.1 2.5 5.5V19a2 2 0 002 2h1v-2h1v2h3v-2h1v2h1a2 2 0 002-2v-2.5C17 15.1 18 13.2 18 11c0-4.5-1.5-8-6-8z"/>
+        <path d="M10 11.5h4M9.5 9h.01M14.5 9h.01"/>
+      </svg>
+      <span>Terror Zone · Dec 17</span>
+    </div>
+    <div class="hero">
+      <span class="name">Crypt</span>
+      <span class="pair"><span class="plus">+</span>Mausoleum</span>
+    </div>
+    <div class="meta">
+      <span class="chip">Active</span>
+      <span>→ next at 9:00 AM</span>
+    </div>
+  </div>
+  <div class="side">
+    <div class="ring" role="img" aria-label="Time until next rotation">
+      <svg viewBox="0 0 100 100" aria-hidden="true">
+        <circle cx="50" cy="50" r="44"/>
+        <circle cx="50" cy="50" r="44" stroke-dasharray="276.5" stroke-dashoffset="49.77"/>
+      </svg>
+      <div class="ring-inner">
+        <div class="ring-time">10h 13m</div>
+        <div class="ring-label">Next</div>
+      </div>
+    </div>
+  </div>
+</div>
+</body>
+</html>
